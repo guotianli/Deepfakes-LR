@@ -1,0 +1,83 @@
+preprocess:
+  dataset_name: # the name of dataset
+    choices: ['FaceForensics++', 'DeepFakeDetection', 'Celeb-DF-v1', 'Celeb-DF-v2','DFDCP', 'DFDC', 'DeeperForensics-1.0','UADFV','FaceShifter','Roop','Race']
+    default: 'FaceForensics++' #'Roop'、'Race'
+  dataset_root_path: # the root path to the dataset
+    type: str
+    default: '/data/Btask/DeepfakeBench1/datasets'
+  comp: # the compression level of videos, only in the dataset of FaceForensics++.
+    choices: ['raw', 'c23', 'c40']
+    default: 'c23'
+  mode: # based on the numbers of frame or skip the specific stride of frames.
+    choices: ['fixed_num_frames', 'fixed_stride']
+    default: 'fixed_num_frames'
+  stride: # when 'mode' is 'fixed_stride', 'stride' is the number of frames to skip between each frame extracted.
+    type: int
+    default: 10
+  num_frames: # when 'mode' is 'fixed_num_frames', 'num_frames' is the number of frames to extract from each video.
+    type: int
+    default: 50
+
+
+rearrange:
+  dataset_name: 'FaceForensics++'  # 直接赋值，去掉choices和default的字典结构
+  dataset_root_path: '/data/Btask/DeepfakeBench1/datasets'  # 直接赋值字符串路径
+  output_file_path: '../preprocessing/dataset_json'  # 直接赋值
+  comp: 'c23'  # 直接赋值，去掉choices
+  perturbation: 'end_to_end'  # 直接赋值，去掉choices
+
+to_lmdb:
+  dataset_name: # the name of dataset
+    choices: ['FaceForensics++', 'DeepFakeDetection', 'Celeb-DF-v1', 'Celeb-DF-v2','DFDCP', 'DFDC', 'DeeperForensics-1.0','UADFV','FaceShifter']
+    default: 'DFDC' #   'FaceForensics++', 'Celeb-DF-v1', 'Celeb-DF-v2','DFDCP', 'DFDC','UADFV']
+  dataset_root_path: # the root path to the dataset
+    type: str
+    default: '/data/Btask/DeepfakeBench1/datasets'
+  output_lmdb_dir: # the json path to the dataset
+    type: str
+    default: '/data/Btask/DeepfakeBench1/datasets/lmdb'
+  comp: # the compression level of videos, only in the dataset of FaceForensics++.
+    choices: ['raw', 'c23', 'c40']
+    default: 'c23'
+
+# 我增加了这个labe_dict:label settings
+label_dict:
+  # DFD
+  DFD_fake: 1
+  DFD_real: 0
+  # FF++ + FaceShifter(FF-real+FF-FH)
+  FF-SH: 1
+  FF-F2F: 1
+  FF-DF: 1
+  FF-FS: 1
+  FF-NT: 1
+  FF-DFD: 1
+  FF-real: 0
+  # CelebDF
+  CelebDFv1_real: 0
+  CelebDFv1_fake: 1
+  CelebDFv2_real: 0
+  CelebDFv2_fake: 1
+  # DFDCP
+  DFDCP_Real: 0
+  DFDCP_FakeA: 1
+  DFDCP_FakeB: 1
+  # DFDC
+  DFDC_Fake: 1
+  DFDC_Real: 0
+  # DeeperForensics-1.0
+  DF_fake: 1
+  DF_real: 0
+  # UADFV
+  UADFV_Fake: 1
+  UADFV_Real: 0
+  # Roop
+  # Roop
+  roop_Real: 0
+  roop_Fake: 1
+
+  # Roop
+  1Raw: 0
+  2Changed: 1
+  #我默认Race的标签是0
+  Race: 0
